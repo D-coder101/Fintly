@@ -52,6 +52,7 @@ function Home() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
             {productFeatures.map(({ description, icon, title }) => (
               <FeatureCard
+                key={title}
                 title={title}
                 icon={icon}
                 description={description}

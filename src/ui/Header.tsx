@@ -3,9 +3,19 @@ import Button from "./Button";
 import Logo from "./Logo";
 import NavLinks from "./NavLinks";
 import { useState } from "react";
+import DropDown from "./Dropdown";
+
+const links = [
+  { label: "Product", path: "product" },
+  { label: "Features", path: "features" },
+  { label: "Pricing", path: "pricing" },
+  { label: "Testimonies", path: "testimonies" },
+];
 
 export default function Header() {
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+
+  const handleDropdown = () => setIsDropdownOpen(false);
 
   return (
     <header className="header">
@@ -20,13 +30,21 @@ export default function Header() {
             Sign up
           </Button>
         </div>
+        {/*dropdown trigger */}
         <button
           onClick={() => setIsDropdownOpen((curr) => !curr)}
-          className="btn md:hidden focus:outline-none border border-gray-300 rounded-lg p-2 text-2xl"
+          className="btn focus:outline-none border border-gray-300 rounded-lg p-2 text-2xl"
         >
           {!isDropdownOpen ? <IoMenu /> : <IoClose />}
         </button>
       </div>
+
+      {/*dropdown content */}
+      <DropDown
+        links={links}
+        isDropdownOpen={isDropdownOpen}
+        onDropdown={handleDropdown}
+      />
     </header>
   );
 }
