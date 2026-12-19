@@ -1,0 +1,32 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Trade+Winds&display=swap");
+
+@import "tailwindcss";
+
+body {
+  font-family: "Inter", sans-serif;
+  color: #667085;
+}
+
+@theme static {
+  --color-primary: #7f56d9;
+  --font-trade-wind: "Trade Winds", system-ui;
+}
+
+@layer components {
+  .flex-center {
+    @apply justify-center items-center flex;
+  }
+  .btn {
+    @apply whitespace-nowrap rounded-lg font-medium cursor-pointer focus:outline-none transition-all duration-300 ease-in-out items-center flex justify-center gap-x-2 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+}
+
+.show {
+  transform: translateY(0);
+  visibility: visible;
+}
+.hide {
+  transform: translateY(-100%);
+  visibility: hidden;
+}
