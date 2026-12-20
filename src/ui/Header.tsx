@@ -31,12 +31,14 @@ export default function Header() {
           </Button>
         </div>
         {/*dropdown trigger */}
-        <button
-          onClick={() => setIsDropdownOpen((curr) => !curr)}
-          className="btn focus:outline-none border border-gray-300 rounded-lg p-2 text-2xl"
-        >
-          {!isDropdownOpen ? <IoMenu /> : <IoClose />}
-        </button>
+        <div className="md:hidden">
+          <button
+            onClick={() => setIsDropdownOpen((curr) => !curr)}
+            className="btn focus:outline-none border border-gray-300 rounded-lg p-2 text-2xl"
+          >
+            {!isDropdownOpen ? <IoMenu /> : <IoClose />}
+          </button>
+        </div>
       </div>
 
       {/*dropdown content */}

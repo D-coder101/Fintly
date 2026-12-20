@@ -13,11 +13,12 @@ function Section({
 }) {
   return (
     <section
-      className="min-h-screen py-20 flex flex-col gap-y-10"
+      className="section min-h-screen py-20 px-6 md:px-10 lg:px-20 flex flex-col gap-y-10"
       id={category}
     >
+      {/*Headers */}
       {showHeader && (
-        <div className="text-center grid gap-3 px-4 md:px-0 md:max-w-1/2 mx-auto">
+        <div className="text-center grid gap-3 md:w-8/10 lg:w-1/2 mx-auto">
           {category && (
             <span className="justify-self-center text-sm w-fit rounded-2xl text-violet-700 font-medium bg-violet-100 px-3 py-1">
               {category.charAt(0).toUpperCase() + category.slice(1)}
@@ -31,7 +32,7 @@ function Section({
       )}
 
       {/*Main content */}
-      <div className="w-[95%] md:max-w-7xl mx-auto flex-center">{children}</div>
+      {children}
     </section>
   );
 }

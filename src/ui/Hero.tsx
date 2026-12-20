@@ -20,7 +20,7 @@ function Hero() {
             Untitled is a next-gen financial technology company in the process
             of reinventing banking.
           </p>
-          <div className="flex gap-2 items-center justify-center md:justify-start">
+          <div className="flex gap-3 items-center justify-center md:justify-start">
             <Button size="lg" variant="primary_outline">
               <AiOutlinePlayCircle className="size-6" />
               Demo
@@ -30,9 +30,7 @@ function Hero() {
         </div>
 
         {/*stacked card pics */}
-        <div>
-          <img src="cards.png" alt="cards" className="object-cover" />
-        </div>
+        <img src="cards.png" alt="cards" className="object-cover" />
       </div>
     </section>
   );

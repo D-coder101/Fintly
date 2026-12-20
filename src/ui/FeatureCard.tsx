@@ -17,7 +17,7 @@ function FeatureCard({
   const Icon = icon;
 
   return (
-    <div className="flex flex-col items-center gap-3">
+    <li className="flex flex-col items-center justify-between gap-3 text-center">
       {/*icon */}
       <div className="bg-violet-100 rounded-full text-violet-700 flex-center w-fit p-1.5">
         <span className=" bg-violet-200 rounded-full p-1.5 text-lg">
@@ -35,7 +35,7 @@ function FeatureCard({
           <FiArrowRight className="group-hover:translate-x-1 transition-transform duration-300 ease-in-out" />
         </button>
       )}
-    </div>
+    </li>
   );
 }
 
