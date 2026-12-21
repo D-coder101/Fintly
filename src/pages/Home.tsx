@@ -1,31 +1,18 @@
 import Hero from "../ui/Hero";
 import Section from "../ui/Section";
-import { FiBarChart2, FiDollarSign, FiZap } from "react-icons/fi";
 import FeatureCard from "../ui/FeatureCard";
-import Button from "../ui/Button";
-import { FaStar } from "react-icons/fa";
-import { IoArrowBackOutline } from "react-icons/io5";
+import {
+  financeFeatures,
+  pricingPlans,
+  productFeatures,
+} from "../../placeholder-data";
+import Startup from "../ui/Startup";
+import PricingCard from "../ui/PricingCard";
 
-const productFeatures = [
-  {
-    icon: FiZap,
-    title: "Unlimited cards",
-    description:
-      "Give your team the autonomy they need with access to as many cards as they need. Authorise purchases with a click. Simple.",
-  },
-  {
-    icon: FiDollarSign,
-    title: "Easy expense policies",
-    description:
-      "Every card comes with configurable spending limits, purchase restrictions, and cancellations for each employee and team.",
-  },
-  {
-    icon: FiBarChart2,
-    title: "Advanced analytics",
-    description:
-      "An all-in-one platform that helps you balance everything your team need to be happy and your finances in order.",
-  },
-];
+import Testimonials from "../ui/Testimonials";
+import Button from "../ui/Button";
+import { GiCheckMark } from "react-icons/gi";
+import Footer from "../ui/Footer";
 
 function Home() {
   return (
@@ -52,7 +39,7 @@ function Home() {
             />
           </div>
 
-          <ul className="grid grid-cols-1 md:grid-cols-3 gap-10">
+          <ul className="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-10">
             {productFeatures.map(({ description, icon, title }) => (
               <FeatureCard
                 key={title}
@@ -65,78 +52,109 @@ function Home() {
         </div>
       </Section>
       <Section showHeader={false}>
-        <div className="grid items-center md:grid-cols-2 gap-15 lg:w-9/10 mx-auto">
-          {/*slider */}
-          <div className="relative">
-            <img
-              src="pic1.jpg"
-              alt="startup-img"
-              className="w-full h-120 md:h-150 object-cover"
-            />
-            {/*overlay content */}
-            <div className="backdrop-blur-xl bg-white/30 p-4 md:p-6 lg:p-8 h-1/2 grid absolute bottom-0 text-white font-semibold">
-              <p className="sm:text-xl lg:text-2xl">
-                “We’ve been able to scale faster by combining our deposits,
-                spend and controls in one account.”
-              </p>
-              <div className="space-y-3">
-                <p className="flex justify-between">
-                  <span className="text-xl sm:text-2xl md:text-3xl">
-                    Alisa Hester
-                  </span>
-                  <span className="flex space-x-1 text-xs md:text-base">
-                    {Array.from({ length: 5 }, () => (
-                      <FaStar />
-                    ))}
-                  </span>
-                </p>
-                <div className="flex items-center justify-between">
-                  <div className="space-y-1">
-                    <p className="text-[11px] sm:text-sm md:text-base">
-                      Finance Manager, Hourglass
-                    </p>
-                    <p className="text-[10px] sm:text-xs md:text-sm font-normal">
-                      Web Design Agency
-                    </p>
-                  </div>
-                  <div className=" flex space-x-5">
-                    <span className="size-8 md:size-10 lg:size-12 flex-center rounded-full border">
-                      <IoArrowBackOutline />
-                    </span>
-                    <span className="size-8 md:size-10 lg:size-12 rotate-180 flex-center rounded-full border">
-                      <IoArrowBackOutline />
-                    </span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          {/*content */}
-          <div className="space-y-6 text-center md:text-start">
-            <p className="text-black text-3xl lg:text-5xl font-semibold">
-              Join 4,000+ startups growing with Untitled
-            </p>
-            <p className="">Start your 30-day free trial today.</p>
-            <div className="flex gap-3 items-center justify-center md:justify-start">
-              <Button size="lg" variant="primary_outline">
-                Learn more
-              </Button>
-              <Button size="lg">Get started</Button>
-            </div>
-          </div>
-        </div>
+        <Startup />
       </Section>
       <Section
         category="features"
         title="All you need to run your finances effectively"
         description="Open a full-featured account in with virtual cards in less than 5 minutes."
-      />
+      >
+        <ul className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-y-20">
+          {financeFeatures.map(({ description, icon, title }) => (
+            <FeatureCard
+              key={title}
+              title={title}
+              icon={icon}
+              description={description}
+              showLearnBtn={false}
+            />
+          ))}
+        </ul>
+      </Section>
       <Section
         category="pricing"
         title="Plans that fit your scale"
         description="Simple, transparent pricing that grows with you. Try any plan free for 30 days."
-      />
-      {/* <Section category="pricing" /> */}
+      >
+        <ul className="grid grid-cols-1 lg:grid-cols-3 gap-10">
+          {pricingPlans.map(
+            ({ description, features, plan, price, isRecommended }) => (
+              <PricingCard
+                key={plan}
+                description={description}
+                features={features}
+                plan={plan}
+                price={price}
+                isRecommended={isRecommended}
+              />
+            ),
+          )}
+        </ul>
+      </Section>
+      <Testimonials />
+      <section className="py-20 px-6 md:px-10 lg:px-20">
+        <div className="space-y-10">
+          <p className="text-xl text-center">Trusted by 4,000+ companies</p>
+          <ul className="flex justify-center md:justify-between gap-12 flex-wrap ">
+            <li>
+              <img src="layers.png" className="" />
+            </li>
+            <li>
+              <img src="sisyphus.png" className="" />
+            </li>
+            <li>
+              <img src="circooles.png" className="" />
+            </li>
+            <li>
+              <img src="catalog.png" className="" />
+            </li>
+            <li>
+              <img src="quotient.png" className="" />
+            </li>
+          </ul>
+        </div>
+      </section>
+      <section className="grid grid-cols-2 items-center py-20 px-6 md:px-10 lg:px-20">
+        <div className="space-y-10 text-center md:text-start">
+          <p className="text-black text-3xl lg:text-5xl font-semibold">
+            Get started in 5 minutes
+          </p>
+          <ul className="space-y-4 pl-4">
+            <li>
+              <p className="flex items-center gap-x-3">
+                <span className="p-1.5 text-violet-700 rounded-full size-6 flex-center bg-violet-100">
+                  <GiCheckMark />
+                </span>
+                30-day free trial
+              </p>
+            </li>
+            <li>
+              <p className="flex items-center gap-x-3">
+                <span className="p-1.5 text-violet-700 rounded-full size-6 flex-center bg-violet-100">
+                  <GiCheckMark />
+                </span>
+                Peronalized onboarding
+              </p>
+            </li>
+            <li>
+              <p className="flex items-center gap-x-3">
+                <span className="p-1.5 text-violet-700 rounded-full size-6 flex-center bg-violet-100">
+                  <GiCheckMark />
+                </span>
+                Access to all features
+              </p>
+            </li>
+          </ul>
+          <div className="flex gap-3 items-center justify-center md:justify-start">
+            <Button size="lg" variant="primary_outline">
+              Learn more
+            </Button>
+            <Button size="lg">Get started</Button>
+          </div>
+        </div>
+        <img src="screen.png" alt="screen" />
+      </section>
+      <Footer />
     </div>
   );
 }

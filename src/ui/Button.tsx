@@ -10,13 +10,13 @@ interface ButtonProps
   to?: string;
 }
 
-const buttonVariants = cva("btn focus:scale-[0.98]", {
+const buttonVariants = cva("btn focus:scale-[0.98] h-fit", {
   variants: {
     variant: {
       primary:
-        "hover:shadow-xl  border-1 bg-violet-600 text-white hover:bg-violet-700 border-violet-600 hover:border-violet-700 hover:-translate-y-0.5",
+        "hover:shadow-xl border-1 bg-violet-600 text-white hover:bg-violet-700 border-violet-600 hover:border-violet-700 hover:-translate-y-0.5",
       primary_outline:
-        "hover:shadow-xl border-1 hover:bg-violet-600 hover:text-white border-gray-300",
+        "hover:shadow-xl border-1 bg-white hover:border-violet-600 hover:bg-violet-600 hover:text-white border-gray-300",
       primary_no_outline: "hover:text-violet-800",
       secondary:
         "bg-[#eba08c] text-black border-secondary border-3 hover:bg-black  hover:text-white",
