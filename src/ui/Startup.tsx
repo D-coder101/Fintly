@@ -24,8 +24,8 @@ function Startup() {
                 Alisa Hester
               </span>
               <span className="flex space-x-1 text-xs md:text-base">
-                {Array.from({ length: 5 }, () => (
-                  <FaStar />
+                {Array.from({ length: 5 }, (_, i) => (
+                  <FaStar key={i} />
                 ))}
               </span>
             </p>

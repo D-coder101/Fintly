@@ -15,10 +15,10 @@ function Footer() {
       {/*section 1 */}
       <div className="border-b border-gray-600 pb-10 flex flex-col gap-10 items-center text-center">
         <div className="space-y-4">
-          <p className="text-white font-semibold text-3xl">
+          <p className="text-white font-semibold text-2xl md:text-3xl">
             No long-term contracts. No catches. Simple.
           </p>
-          <p className="text-gray-200 text-lg">
+          <p className="text-gray-200 text-base md:text-lg">
             Start your 30-day free trial. Cancel anytime.
           </p>
         </div>
@@ -31,14 +31,14 @@ function Footer() {
         </div>
       </div>
       {/*section 2 */}
-      <div className="py-10 flex justify-between border-b border-gray-60">
-        <div className="space-y-5 text-gray-200">
+      <div className="py-10 flex flex-col gap-10 md:flex-row items-center md:items-start justify-between border-b border-gray-60">
+        <div className="space-y-6 flex flex-col items-center md:items-start text-center text-gray-200">
           <Logo />
           <p>
             Design amazing digital experiences that create more happy in the
             world.
           </p>
-          <ul className="flex gap-10 capitalize">
+          <ul className="flex flex-wrap justify-center md:justify-start gap-x-10 gap-y-4 capitalize">
             {links.map((link) => (
               <li key={link} className="hover:text-violet-600">
                 <Link to="/">{link}</Link>
@@ -48,14 +48,14 @@ function Footer() {
         </div>
 
         <div className="text-white space-y-4">
-          <p>Get the app</p>
+          <p className="text-center md:text-start">Get the app</p>
           <img src="apple.png" className="" />
           <img src="android.png" className="" />
         </div>
       </div>
 
       {/*section 3 */}
-      <div className="flex items-center justify-between pt-10">
+      <div className="flex flex-col md:flex-row gap-10 items-center justify-between pt-10">
         <p>© {new Date().getFullYear()} Fintly. All rights reserved.</p>
         <span className="flex gap-4 text-xl">
           <FaXTwitter className="hover:text-violet-600 cursor-pointer" />

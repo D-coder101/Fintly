@@ -4,7 +4,7 @@ import Header from "./Header";
 
 function Hero() {
   return (
-    <section className="min-h-screen grid grid-rows-[auto_1fr]" id="top">
+    <section className="hero min-h-screen grid grid-rows-[auto_1fr]" id="top">
       <Header />
       <div className="grid self-center gap-y-6 md:gap-10 lg:gap-x-20 grid-rows-2 md:grid-rows-1 md:grid-cols-2 mx-auto w-[95%] md:max-w-7xl items-center">
         <div className="space-y-8">

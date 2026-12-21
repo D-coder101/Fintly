@@ -1,9 +1,10 @@
-import { IoClose, IoMenu } from "react-icons/io5";
+import { IoClose } from "react-icons/io5";
 import Button from "./Button";
 import Logo from "./Logo";
 import NavLinks from "./NavLinks";
 import { useState } from "react";
 import DropDown from "./Dropdown";
+import { RiMenu2Line } from "react-icons/ri";
 
 const links = [
   { label: "Product", path: "product" },
@@ -31,14 +32,12 @@ export default function Header() {
           </Button>
         </div>
         {/*dropdown trigger */}
-        <div className="md:hidden">
-          <button
-            onClick={() => setIsDropdownOpen((curr) => !curr)}
-            className="btn focus:outline-none border border-gray-300 rounded-lg p-2 text-2xl"
-          >
-            {!isDropdownOpen ? <IoMenu /> : <IoClose />}
-          </button>
-        </div>
+        <button
+          onClick={() => setIsDropdownOpen((curr) => !curr)}
+          className="btn md:hidden focus:outline-none border border-gray-300 text-gray-600 rounded-lg p-2 text-2xl"
+        >
+          {!isDropdownOpen ? <RiMenu2Line /> : <IoClose />}
+        </button>
       </div>
 
       {/*dropdown content */}

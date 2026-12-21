@@ -1,5 +1,6 @@
 import { GiCheckMark } from "react-icons/gi";
 import Button from "./Button";
+import type { CSSProperties } from "react";
 
 interface PricingProps {
   plan: string;
@@ -7,6 +8,7 @@ interface PricingProps {
   description: string;
   features: string[];
   isRecommended?: boolean;
+  index: number;
 }
 
 function PricingCard({
@@ -15,9 +17,13 @@ function PricingCard({
   description,
   features,
   isRecommended,
+  index,
 }: PricingProps) {
   return (
-    <li className="rounded-xl shadow-lg border border-gray-200">
+    <li
+      style={{ "--index": index } as CSSProperties}
+      className="rounded-xl shadow-lg border border-gray-200 pricing-card"
+    >
       <div className="p-10 space-y-5 border-b border-gray-200">
         <p className="flex items-center justify-between">
           <span className="font-medium capitalize">{plan} plan</span>

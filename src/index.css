@@ -3,6 +3,10 @@
 
 @import "tailwindcss";
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   font-family: "Inter", sans-serif;
   color: #667085;
@@ -25,19 +29,41 @@ body {
 .show {
   transform: translateY(0);
   visibility: visible;
+  /* position: fixed; */
 }
 .hide {
   transform: translateY(-100%);
   visibility: hidden;
 }
 
+.section {
+  transition:
+    transform 1s,
+    opacity 1s;
+  /* visibility: visible; */
+}
+
 .section--hidden {
   opacity: 0;
-  visibility: hidden;
   transform: translateY(8rem);
-  /* transition:
+
+  /* visibility: hidden; */
+  /* visibility: hidden;
+  transition:
     opacity 1s,
     transform 1s; */
+}
+
+.pricing-card {
+  transition:
+    transform 1s,
+    opacity 1s;
+  transition-delay: calc(var(--index) * 100ms);
+}
+
+.pricing-card--hidden {
+  opacity: 0;
+  transform: translateY(8rem);
 }
 
 .lazy-img {

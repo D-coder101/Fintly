@@ -13,8 +13,72 @@ import Testimonials from "../ui/Testimonials";
 import Button from "../ui/Button";
 import { GiCheckMark } from "react-icons/gi";
 import Footer from "../ui/Footer";
+import { useEffect } from "react";
 
 function Home() {
+  //observer to reveal section on scroll
+  useEffect(() => {
+    const allSection = document.querySelectorAll(".section");
+    // const pricingSection = document.querySelectorAll(".pricing-section");
+
+    // const pricingCallbackFunc: IntersectionObserverCallback = (
+    //   entries,
+    //   observer,
+    // ) => {
+    //   const [entry] = entries;
+    //   if (!entry.isIntersecting) return;
+
+    //   const pricingCards = entry.target.querySelectorAll(".pricing-card");
+
+    //   pricingCards.forEach((card) => {
+    //     card.classList.remove("pricing-card--hidden");
+    //   });
+
+    //   observer.unobserve(entry.target);
+    // };
+
+    const sectionCallbackFunc: IntersectionObserverCallback = (
+      entries,
+      observer,
+    ) => {
+      const [entry] = entries;
+
+      if (!entry.isIntersecting) return;
+
+      entry.target.classList.remove("section--hidden");
+
+      observer.unobserve(entry.target);
+    };
+
+    const options: IntersectionObserverInit = {
+      root: null,
+      threshold: 0.15,
+    };
+
+    const sectionObserver = new IntersectionObserver(
+      sectionCallbackFunc,
+      options,
+    );
+    // const pricingObserver = new IntersectionObserver(pricingCallbackFunc, {
+    //   root: null,
+    //   threshold: 0.15,
+    // });
+
+    allSection.forEach((section) => {
+      sectionObserver.observe(section);
+      section.classList.add("section--hidden");
+    });
+
+    // pricingSection.forEach((section) => {
+    //   pricingObserver.observe(section);
+    // });
+
+    return () => {
+      // pricingObserver.disconnect();
+      sectionObserver.disconnect();
+    };
+  }, []);
+
   return (
     <div>
       <Hero />
@@ -76,9 +140,9 @@ function Home() {
         title="Plans that fit your scale"
         description="Simple, transparent pricing that grows with you. Try any plan free for 30 days."
       >
-        <ul className="grid grid-cols-1 lg:grid-cols-3 gap-10">
+        <ul className="grid grid-cols-1 lg:grid-cols-3 gap-10 pricing-section">
           {pricingPlans.map(
-            ({ description, features, plan, price, isRecommended }) => (
+            ({ description, features, plan, price, isRecommended }, i) => (
               <PricingCard
                 key={plan}
                 description={description}
@@ -86,6 +150,7 @@ function Home() {
                 plan={plan}
                 price={price}
                 isRecommended={isRecommended}
+                index={i}
               />
             ),
           )}
@@ -114,12 +179,12 @@ function Home() {
           </ul>
         </div>
       </section>
-      <section className="grid grid-cols-2 items-center py-20 px-6 md:px-10 lg:px-20">
+      <section className="grid grid-cols-1 md:grid-cols-2 gap-20 items-center py-20 px-6 md:px-10 lg:px-20">
         <div className="space-y-10 text-center md:text-start">
           <p className="text-black text-3xl lg:text-5xl font-semibold">
             Get started in 5 minutes
           </p>
-          <ul className="space-y-4 pl-4">
+          <ul className="space-y-4 pl-4 ">
             <li>
               <p className="flex items-center gap-x-3">
                 <span className="p-1.5 text-violet-700 rounded-full size-6 flex-center bg-violet-100">

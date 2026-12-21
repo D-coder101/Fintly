@@ -5,7 +5,7 @@ import TestimonialCard from "./TestimonialCard";
 
 function Testimonials() {
   return (
-    <section className="py-20 space-y-6">
+    <section className="py-20 space-y-6" id="testimonies">
       <div className="px-6 md:px-10 lg:px-20 flex justify-between">
         <div className="space-y-3">
           <p className="text-black font-semibold text-2xl md:text-4xl">
