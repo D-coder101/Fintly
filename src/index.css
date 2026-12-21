@@ -54,7 +54,7 @@ body {
     transform 1s; */
 }
 
-.pricing-card {
+/* .pricing-card {
   transition:
     transform 1s,
     opacity 1s;
@@ -64,8 +64,12 @@ body {
 .pricing-card--hidden {
   opacity: 0;
   transform: translateY(8rem);
-}
+} */
 
 .lazy-img {
   filter: blur(20px);
+}
+
+.marquee-item {
+  margin-right: 100px;
 }

@@ -5,13 +5,7 @@ import NavLinks from "./NavLinks";
 import { useState } from "react";
 import DropDown from "./Dropdown";
 import { RiMenu2Line } from "react-icons/ri";
-
-const links = [
-  { label: "Product", path: "product" },
-  { label: "Features", path: "features" },
-  { label: "Pricing", path: "pricing" },
-  { label: "Testimonies", path: "testimonies" },
-];
+import { navLinks } from "../../placeholder-data";
 
 export default function Header() {
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
@@ -42,7 +36,7 @@ export default function Header() {
 
       {/*dropdown content */}
       <DropDown
-        links={links}
+        links={navLinks}
         isDropdownOpen={isDropdownOpen}
         onDropdown={handleDropdown}
       />

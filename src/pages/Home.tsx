@@ -1,3 +1,7 @@
+import { useEffect } from "react";
+import { GiCheckMark } from "react-icons/gi";
+import MarqueeImport from "react-fast-marquee";
+
 import Hero from "../ui/Hero";
 import Section from "../ui/Section";
 import FeatureCard from "../ui/FeatureCard";
@@ -8,41 +12,40 @@ import {
 } from "../../placeholder-data";
 import Startup from "../ui/Startup";
 import PricingCard from "../ui/PricingCard";
-
 import Testimonials from "../ui/Testimonials";
 import Button from "../ui/Button";
-import { GiCheckMark } from "react-icons/gi";
 import Footer from "../ui/Footer";
-import { useEffect } from "react";
+
+// Handle Vite's CommonJS default export wrapper
+const Marquee =
+  (MarqueeImport as unknown as { default?: typeof MarqueeImport }).default ??
+  MarqueeImport;
+// import Carousel from "../ui/Carousel";
+
+// import Pic1 from "../../public/img1.jpg";
+// import Pic2 from "../../public/img2.jpg";
+// import Pic3 from "../../public/img3.png";
+// import Pic4 from "../../public/img4.jpg";
+// import Pic5 from "../../public/img5.jpg";
+
+// import Img1 from "../../public/pic1.jpg";
+// import Img2 from "../../public/pic2.jpg";
+// import Img3 from "../../public/pic3.jpg";
+// import Img4 from "../../public/pic4.jpg";
+
+// const slides = [Pic1, Pic2, Pic3, Pic4, Pic5];
+// const images = [Img1, Img2, Img3, Img4];
 
 function Home() {
   //observer to reveal section on scroll
   useEffect(() => {
     const allSection = document.querySelectorAll(".section");
-    // const pricingSection = document.querySelectorAll(".pricing-section");
-
-    // const pricingCallbackFunc: IntersectionObserverCallback = (
-    //   entries,
-    //   observer,
-    // ) => {
-    //   const [entry] = entries;
-    //   if (!entry.isIntersecting) return;
-
-    //   const pricingCards = entry.target.querySelectorAll(".pricing-card");
-
-    //   pricingCards.forEach((card) => {
-    //     card.classList.remove("pricing-card--hidden");
-    //   });
-
-    //   observer.unobserve(entry.target);
-    // };
 
     const sectionCallbackFunc: IntersectionObserverCallback = (
       entries,
       observer,
     ) => {
       const [entry] = entries;
-
       if (!entry.isIntersecting) return;
 
       entry.target.classList.remove("section--hidden");
@@ -59,22 +62,13 @@ function Home() {
       sectionCallbackFunc,
       options,
     );
-    // const pricingObserver = new IntersectionObserver(pricingCallbackFunc, {
-    //   root: null,
-    //   threshold: 0.15,
-    // });
 
     allSection.forEach((section) => {
       sectionObserver.observe(section);
       section.classList.add("section--hidden");
     });
 
-    // pricingSection.forEach((section) => {
-    //   pricingObserver.observe(section);
-    // });
-
     return () => {
-      // pricingObserver.disconnect();
       sectionObserver.disconnect();
     };
   }, []);
@@ -103,7 +97,7 @@ function Home() {
             />
           </div>
 
-          <ul className="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-10">
+          <ul className="grid grid-cols-1 md:grid-cols-3 gap-10">
             {productFeatures.map(({ description, icon, title }) => (
               <FeatureCard
                 key={title}
@@ -160,22 +154,24 @@ function Home() {
       <section className="py-20 px-6 md:px-10 lg:px-20">
         <div className="space-y-10">
           <p className="text-xl text-center">Trusted by 4,000+ companies</p>
-          <ul className="flex justify-center md:justify-between gap-12 flex-wrap ">
-            <li>
-              <img src="layers.png" className="" />
-            </li>
-            <li>
-              <img src="sisyphus.png" className="" />
-            </li>
-            <li>
-              <img src="circooles.png" className="" />
-            </li>
-            <li>
-              <img src="catalog.png" className="" />
-            </li>
-            <li>
-              <img src="quotient.png" className="" />
-            </li>
+          <ul>
+            <Marquee speed={70} gradient>
+              <li className="marquee-item">
+                <img src="/layers.png" alt="Layers" />
+              </li>
+              <li className="marquee-item">
+                <img src="/sisyphus.png" alt="Sisyphus" />
+              </li>
+              <li className="marquee-item">
+                <img src="/circooles.png" alt="Circooles" />
+              </li>
+              <li className="marquee-item">
+                <img src="/catalog.png" alt="Catalog" />
+              </li>
+              <li className="marquee-item">
+                <img src="/quotient.png" alt="Quotient" />
+              </li>
+            </Marquee>
           </ul>
         </div>
       </section>
@@ -184,7 +180,7 @@ function Home() {
           <p className="text-black text-3xl lg:text-5xl font-semibold">
             Get started in 5 minutes
           </p>
-          <ul className="space-y-4 pl-4 ">
+          <ul className="space-y-4 pl-4 flex flex-col items-center md:items-start">
             <li>
               <p className="flex items-center gap-x-3">
                 <span className="p-1.5 text-violet-700 rounded-full size-6 flex-center bg-violet-100">
@@ -219,6 +215,26 @@ function Home() {
         </div>
         <img src="screen.png" alt="screen" />
       </section>
+
+      {/* <div className="max-w-lg h-80 p-2 bg-black">
+        <Carousel autoSlide>
+          {images.map((s) => (
+            <img src={s} className="object-cover w-full min-h-full" />
+          ))}
+        </Carousel>
+      </div> */}
+      {/* <div className="flex h-[30vh] sm:h-[40vh] md:h-[45vh] relative ">
+        <Carousel autoSlide={true} autoSlideInterval={3000}>
+          {slides.map((img, i) => (
+            <img
+              key={i}
+              src={img}
+              alt=""
+              className="object-cover shrink-0 w-full"
+            />
+          ))}
+        </Carousel>
+      </div> */}
       <Footer />
     </div>
   );

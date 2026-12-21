@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
-
-const links = ["product", "features", "pricing", "testimonies"];
+import { navLinks } from "../../placeholder-data";
 
 export default function NavLinks() {
   const [activeLink, setActiveLink] = useState<string | null>(null);
@@ -24,7 +23,7 @@ export default function NavLinks() {
       }
     }, options);
 
-    links.forEach((link) => {
+    navLinks.forEach((link) => {
       const element = document.getElementById(link);
       if (element) navObserver.observe(element);
     });
@@ -35,8 +34,8 @@ export default function NavLinks() {
 
   return (
     <nav>
-      <ul className="flex-center gap-x-5 lg:gap-x-10 hidden md:flex">
-        {links.map((link) => (
+      <ul className={`flex-center gap-x-5 lg:gap-x-10 hidden md:flex`}>
+        {navLinks.map((link) => (
           <li key={link}>
             <a
               href={`#${link}`}

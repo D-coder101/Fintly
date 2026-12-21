@@ -20,10 +20,10 @@ function Startup() {
           </p>
           <div className="space-y-3">
             <p className="flex justify-between">
-              <span className="text-xl sm:text-2xl md:text-3xl">
+              <span className="text-xl sm:text-2xl lg:text-3xl">
                 Alisa Hester
               </span>
-              <span className="flex space-x-1 text-xs md:text-base">
+              <span className="flex space-x-1 text-xs lg:text-base">
                 {Array.from({ length: 5 }, (_, i) => (
                   <FaStar key={i} />
                 ))}

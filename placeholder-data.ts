@@ -22,6 +22,8 @@ const productFeatures = [
       "An all-in-one platform that helps you balance everything your team need to be happy and your finances in order.",
   },
 ];
+const navLinks = ["product", "features", "pricing", "testimonies"];
+
 const financeFeatures = [
   {
     icon: FiZap,
@@ -132,4 +134,19 @@ const testimonies = [
   },
 ];
 
-export { productFeatures, financeFeatures, pricingPlans, testimonies };
+const companyLogos = [
+  "../../public/layers.png",
+  "../../public/sisyphus.png",
+  "../../public/circooles.png",
+  "../../public/catalog.png",
+  "../../public/quotient.png",
+];
+
+export {
+  productFeatures,
+  financeFeatures,
+  pricingPlans,
+  testimonies,
+  navLinks,
+  companyLogos,
+};
